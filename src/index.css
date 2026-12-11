@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  body {
+    @apply bg-obsidian text-ivory font-sans overflow-x-hidden;
+    /* Custom cursor hiding for desktop */
+    @media (hover: hover) and (pointer: fine) {
+      cursor: none;
+      * {
+        cursor: none !important;
+      }
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6, .editorial {
+    @apply font-serif font-light;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(197, 160, 89, 0.3);
+  }
+}
+
+/* Custom Scrollbar for non-lenis environments (though lenis handles smooth scrolling, hiding native bar is cleaner for luxury sites) */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
